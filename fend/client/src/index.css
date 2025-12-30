@@ -1,0 +1,855 @@
+/* =========================================================
+   ROOT VARIABLES (PREMIUM THEME SYSTEM)
+========================================================= */
+:root {
+  --bg-main: #020617;
+  --bg-card: rgba(255, 255, 255, 0.08);
+  --bg-glass: rgba(255, 255, 255, 0.12);
+
+  --primary: #3b82f6;
+  --primary-dark: #1d4ed8;
+  --secondary: #0f172a;
+  --muted: #94a3b8;
+
+  --border: rgba(255,255,255,0.18);
+  --success: #22c55e;
+  --danger: #ef4444;
+
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+
+  --shadow-soft: 0 12px 30px rgba(0,0,0,0.35);
+  --shadow-medium: 0 25px 60px rgba(0,0,0,0.45);
+  --shadow-heavy: 0 40px 120px rgba(0,0,0,0.65);
+}
+
+/* =========================================================
+   GLOBAL RESET & BASE
+========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg-main);
+  color: #e5e7eb;
+}
+
+a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   DASHBOARD PAGE & WRAPPER
+========================================================= */
+.dashboard,
+.dashboard-page {
+  min-height: 100vh;
+  padding: 80px 48px 70px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(59,130,246,0.18), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(124,58,237,0.18), transparent 45%),
+    #020617;
+}
+
+.dashboard-title {
+  text-align: center;
+  padding: 0 0 40px 0;
+  margin: 0 0 20px 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  position: relative;
+  letter-spacing: 0.5px;
+  
+  /* Gradient text */
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  
+  /* Glow animation */
+  filter: drop-shadow(0 0 12px rgba(59,130,246,0.3));
+  animation: gradientShift 5s ease infinite, titleFloat 3s ease-in-out infinite;
+}
+
+.dashboard-title::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 15px;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #3b82f6, #8b5cf6, transparent);
+  border-radius: 2px;
+  animation: underlineGlow 2s ease-in-out infinite;
+}
+
+.dashboard-title::after {
+  content: '🔐';
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  transform: translateX(-50%);
+  font-size: 1.8rem;
+  animation: lockSpin 4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 8px rgba(59,130,246,0.4));
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes titleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes underlineGlow {
+  0%, 100% {
+    opacity: 0.6;
+    box-shadow: 0 0 8px rgba(59,130,246,0.3);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 16px rgba(59,130,246,0.6);
+  }
+}
+
+@keyframes lockSpin {
+  0%, 100% {
+    transform: translateX(-50%) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateX(-50%) rotate(-8deg) scale(1.03);
+  }
+  75% {
+    transform: translateX(-50%) rotate(8deg) scale(1.03);
+  }
+}
+
+/* Responsive adjustments for title */
+@media (max-width: 768px) {
+  .dashboard-title {
+    font-size: 1.3rem;
+    padding: 0 0 35px 0;
+  }
+  
+  .dashboard-title::after {
+    top: -35px;
+    font-size: 1.5rem;
+  }
+  
+  .dashboard-title::before {
+    width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-title {
+    font-size: 1.1rem;
+    padding: 0 0 30px 0;
+  }
+  
+  .dashboard-title::after {
+    top: -32px;
+    font-size: 1.3rem;
+  }
+  
+  .dashboard-title::before {
+    width: 80px;
+    height: 2px;
+  }
+}
+
+/* =========================================================
+   VAULT CARD (ENHANCED DESIGN - COMPACT)
+========================================================= */
+.vault-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.06)
+  );
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 
+    0 20px 60px rgba(0,0,0,0.4),
+    inset 0 1px 2px rgba(255,255,255,0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vault-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.3),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.vault-card:hover {
+  transform: translateY(-6px) scale(1.005);
+  box-shadow: 
+    0 25px 70px rgba(0,0,0,0.5),
+    inset 0 1px 2px rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.vault-card:hover::before {
+  opacity: 1;
+}
+
+/* =========================================================
+   CARD GRID (COMPACT)
+========================================================= */
+.card-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* =========================================================
+   VAULT HEADER (ENHANCED - COMPACT)
+========================================================= */
+.vault-card-header {
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.vault-card-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.2),
+    transparent
+  );
+}
+
+.vault-card-header h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  margin: 0;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* =========================================================
+   DIFFERENT HEADER COLORS
+========================================================= */
+.vault-card:nth-child(1) .vault-card-header {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+}
+
+.vault-card:nth-child(2) .vault-card-header {
+  background: linear-gradient(135deg, #7c3aed, #4c1d95);
+}
+
+.vault-card:nth-child(3) .vault-card-header {
+  background: linear-gradient(135deg, #16a34a, #065f46);
+}
+
+.vault-card:nth-child(4) .vault-card-header {
+  background: linear-gradient(135deg, #f97316, #c2410c);
+}
+
+/* =========================================================
+   PLUS/MINUS BUTTON (ENHANCED - COMPACT)
+========================================================= */
+.vault-card-header span {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  box-shadow: 
+    0 3px 10px rgba(0,0,0,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.vault-card:hover .vault-card-header span {
+  transform: rotate(90deg) scale(1.08);
+  background: rgba(255,255,255,0.35);
+  box-shadow: 
+    0 5px 14px rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* =========================================================
+   VAULT BODY (ENHANCED - COMPACT)
+========================================================= */
+.vault-card-body {
+  padding: 28px 24px;
+  background: rgba(0,0,0,0.1);
+  animation: expandFade 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes expandFade {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   HORIZONTAL FORM (ENHANCED - RESPONSIVE GRID)
+========================================================= */
+.horizontal-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+  align-items: start;
+}
+
+.horizontal-form input,
+.horizontal-form textarea {
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 13px 16px;
+  color: #f8fafc;
+  font-size: 0.9rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+  width: 100%;
+  min-width: 0;
+}
+
+.horizontal-form input::placeholder,
+.horizontal-form textarea::placeholder {
+  color: #94a3b8;
+}
+
+.horizontal-form input:focus,
+.horizontal-form textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 
+    0 0 0 3px rgba(59,130,246,0.25),
+    inset 0 1px 3px rgba(0,0,0,0.2);
+  background: rgba(255,255,255,0.14);
+  transform: translateY(-1px);
+}
+
+.horizontal-form textarea {
+  resize: vertical;
+  min-height: 46px;
+  max-height: 200px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* Special handling for payload/remarks fields */
+.horizontal-form input[placeholder*="Payload"],
+.horizontal-form input[placeholder*="Remarks"] {
+  grid-column: span 2;
+}
+
+/* SAVE BUTTON (ENHANCED) */
+.horizontal-form button,
+.save-btn {
+  grid-column: 1 / -1;
+  padding: 14px 36px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #3b82f6, #1e40af);
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 
+    0 8px 24px rgba(59, 130, 246, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+  max-width: 100%;
+}
+
+.horizontal-form button::before,
+.save-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.horizontal-form button:hover::before,
+.save-btn:hover::before {
+  left: 100%;
+}
+
+.horizontal-form button:hover,
+.save-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 
+    0 16px 40px rgba(59, 130, 246, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.horizontal-form button:active,
+.save-btn:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 
+    0 6px 16px rgba(59, 130, 246, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* =========================================================
+   TABLE WRAPPER (ENHANCED)
+========================================================= */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  box-shadow: 
+    0 8px 24px rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* =========================================================
+   TABLE (ENHANCED)
+========================================================= */
+.vault-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.vault-table thead {
+  background: linear-gradient(135deg, rgba(59,130,246,0.3), rgba(59,130,246,0.2));
+  box-shadow: 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.vault-table th {
+  padding: 18px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #e0f2fe;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-bottom: 2px solid rgba(59,130,246,0.3);
+}
+
+.vault-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: #e5e7eb;
+}
+
+.vault-table tbody tr {
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.vault-table tbody tr:hover {
+  background: rgba(59,130,246,0.12);
+  box-shadow: inset 0 0 20px rgba(59,130,246,0.1);
+}
+
+/* =========================================================
+   ACTION COLUMN (ENHANCED)
+========================================================= */
+.action-col {
+  display: flex;
+  gap: 16px;
+}
+
+.action-col span {
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.action-col span:hover {
+  transform: scale(1.4) rotate(5deg);
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+}
+
+.action-col span:nth-child(1) { color: #38bdf8; }
+.action-col span:nth-child(2) { color: #facc15; }
+.action-col span:nth-child(3) { color: #ef4444; }
+
+.action-col span:nth-child(1):hover { color: #0ea5e9; }
+.action-col span:nth-child(2):hover { color: #fde047; }
+.action-col span:nth-child(3):hover { color: #f87171; }
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+.back-btn {
+  margin-bottom: 18px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.16);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   LOGIN PAGE
+========================================================= */
+.login-page {
+  min-height: 100vh;
+  width: 100vw;
+  padding: 40px 20px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(59,130,246,0.25), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(124,58,237,0.25), transparent 45%),
+    #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   LOGIN CARD
+========================================================= */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.94);
+  border-radius: 28px;
+  padding: 46px 40px;
+  margin: 20px;
+  box-shadow: 0 50px 120px rgba(0,0,0,0.6);
+  text-align: center;
+  animation: loginPop 0.7s ease;
+}
+
+@keyframes loginPop {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-card h2 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #020617;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  margin: 8px 0 30px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.hint {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.hint b {
+  color: #020617;
+  font-weight: 700;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 15px 18px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+  background: white;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.35);
+}
+
+.login-card button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 20px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 14px 30px rgba(59,130,246,0.4);
+}
+
+.login-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 60px rgba(59,130,246,0.6);
+}
+
+/* =========================================================
+   SUCCESS POPUP MODAL
+========================================================= */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(7px);
+  padding: 20px;
+}
+
+.popup-card {
+  width: 100%;
+  max-width: 520px;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  border-radius: 24px;
+  padding: 34px;
+  margin: 20px;
+  box-shadow: 0 35px 100px rgba(0,0,0,0.75);
+  color: #fff;
+  animation: popupScale 0.35s ease;
+}
+
+@keyframes popupScale {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.popup-card h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 2rem;
+  color: #22c55e;
+}
+
+.popup-content {
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 26px;
+}
+
+.popup-content div {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.popup-content strong {
+  color: #93c5fd;
+}
+
+.popup-ok-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.popup-ok-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 45px rgba(34,197,94,0.55);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 1200px) {
+  .dashboard,
+  .dashboard-page {
+    padding: 80px 30px 50px;
+  }
+  
+  .card-grid {
+    padding: 0 10px;
+  }
+  
+  .horizontal-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .horizontal-form button,
+  .save-btn {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard,
+  .dashboard-page {
+    padding: 100px 20px 40px;
+  }
+  
+  .dashboard-title {
+    font-size: 2rem;
+    padding: 0 0 30px 0;
+  }
+  
+  .card-grid {
+    padding: 0;
+  }
+  
+  .vault-card {
+    margin-bottom: 24px;
+  }
+  
+  .vault-card-header {
+    padding: 24px 28px;
+  }
+  
+  .vault-card-header h3 {
+    font-size: 1.3rem;
+  }
+  
+  .vault-card_body {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 500px) {
+  .dashboard,
+  .dashboard-page {
+    padding: 90px 15px 30px;
+  }
+  
+  .dashboard-title {
+    font-size: 1.6rem;
+    padding: 0 0 20px 0;
+  }
+  
+  .login-card {
+    padding: 36px 28px;
+    margin: 15px;
+  }
+  
+  .login-card h2 {
+    font-size: 1.8rem;
+  }
+  
+  .horizontal-form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .horizontal-form button,
+  .save-btn {
+    grid-column: span 1;
+  }
+  
+  .vault-card-header {
+    padding: 20px 24px;
+  }
+  
+  .vault-card-header h3 {
+    font-size: 1.1rem;
+  }
+  
+  .vault-card-body {
+    padding: 20px;
+  }
+  
+  .vault-table th,
+  .vault-table td {
+    padding: 12px 10px;
+    font-size: 0.85rem;
+  }
+}
